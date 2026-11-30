@@ -105,6 +105,41 @@ namespace Primordia.Editor
             Debug.Log("Prefabs de interfaz actualizados. Las escenas que los usan reciben los cambios solas.");
         }
 
+        /// <summary>
+        /// Pone el <see cref="PixelCanvasScaler"/> en los lienzos de menú y centra el menú principal en su caja de 480×270.
+        /// </summary>
+        [MenuItem("Primordia/UI/Aplicar escalado de menús")]
+        static void ApplyMenuScaling()
+        {
+            foreach (var path in new[] { GameUIPath, MainMenuUIPath })
+            {
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    if (!root.TryGetComponent<PixelCanvasScaler>(out _))
+                        root.AddComponent<PixelCanvasScaler>();
+                    var scaler = root.GetComponent<CanvasScaler>();
+                    scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+                    scaler.scaleFactor = 1f;
+
+                    // El fondo sigue a pantalla completa; lo demás del menú va colocado sobre la caja.
+                    if (path == MainMenuUIPath && root.transform.Find("MainPanel") is RectTransform panel)
+                    {
+                        panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
+                        panel.anchoredPosition = Vector2.zero;
+                        panel.sizeDelta = ReferenceResolution;
+                    }
+
+                    PrefabUtility.SaveAsPrefabAsset(root, path);
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+            }
+            Debug.Log("UISetup: escalado de menús aplicado.");
+        }
+
         /// <summary>Iconos de corazón y prefabs de interfaz. Lo que ya existe no se toca, salvo para añadir lo que le falte.</summary>
         internal static void CreateUIAssets()
         {
@@ -118,6 +153,7 @@ namespace Primordia.Editor
             EnsureBiomassCounter();
             EnsureLineageLabel();
             CreateMainMenuUIPrefab();
+            ApplyMenuScaling();
             AssetDatabase.SaveAssets();
         }
 

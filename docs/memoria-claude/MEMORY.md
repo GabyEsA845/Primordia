@@ -21,6 +21,7 @@
 - [Arte de enemigos del piso 3](primordia-floor3-enemy-art-pending.md) — cono del escarabajo en 3 fases y sapo en el lodo: HECHO, integrado y probado; README y MULTIMEDIA.md HECHOS (2026-11-04)
 
 ## En curso
+- **[Escalado de los menús](primordia-ui-scaling-pending.md) — IMPLEMENTADO 2026-11-30 en feature/ui-scaling, en origin: falta probarlo en la vista Game**
 - **[Rediseño del menú de pausa y bestiario](primordia-pause-menu-redesign.md) — 2026-11-26: HECHO, probado y en origin (feature/pause-menu, rama desde la que seguir)**
 - **[Tanda de arte 2026-11-23](primordia-art-session-2026-11-23.md) — HECHOS y aprobados: sala de paso piso 3 (floor3-exit) y arte final de la sala de la Arthropleura; todo hecho e implementado; NO queda arte pendiente (2026-11-26)**
 - [Salas especiales del piso 3](primordia-floor3-special-rooms.md) — las 10 PROGRAMADAS; Tronco caído, Tocón hueco y cofre IMPLEMENTADOS (2026-11-26)

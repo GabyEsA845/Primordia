@@ -47,10 +47,8 @@ namespace Primordia.UI
             var canvas = gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 500;
-            var scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(StageWidth, StageHeight);
-            scaler.matchWidthOrHeight = 0.5f;
+            gameObject.AddComponent<CanvasScaler>();
+            gameObject.AddComponent<PixelCanvasScaler>();
             var sample = FindAnyObjectByType<Text>(FindObjectsInactive.Include);
             font = sample != null && sample.font != null ? sample.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var stageObject = new GameObject("Stage", typeof(RectTransform));

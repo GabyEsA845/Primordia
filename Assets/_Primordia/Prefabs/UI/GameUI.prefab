@@ -5293,6 +5293,7 @@ GameObject:
   - component: {fileID: 638834271530935234}
   - component: {fileID: 6962824451058446935}
   - component: {fileID: 2271007215176250723}
+  - component: {fileID: 545507581084935190}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -5374,7 +5375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 1
+  m_UiScaleMode: 0
   m_ReferencePixelsPerUnit: 16
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 480, y: 270}
@@ -5617,6 +5618,18 @@ MonoBehaviour:
   exitButton: {fileID: 3604231725904545563}
   inputLockDuration: 0.3
   chosenScale: 1.06
+--- !u!114 &545507581084935190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2607505112224203108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43f1ea3d4d0b5dc4fa0c87341d586a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Primordia::Primordia.UI.PixelCanvasScaler
 --- !u!1 &2644767632521832159
 GameObject:
   m_ObjectHideFlags: 0

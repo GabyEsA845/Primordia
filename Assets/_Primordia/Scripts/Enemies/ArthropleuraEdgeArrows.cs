@@ -113,18 +113,20 @@ namespace Primordia.Enemies
         void Show(Arrow arrow, Vector2 world, Sprite[] badges, Sprite[] pointers)
         {
             Vector3 viewport = view.WorldToViewportPoint(world);
-            Vector2 target = new(viewport.x * ScreenWidth, viewport.y * ScreenHeight);
+            // El lienzo solo mide 480×270 en 16:9; en otras proporciones cambia el ancho.
+            Vector2 size = ((RectTransform)transform).rect.size;
+            Vector2 target = new(viewport.x * size.x, viewport.y * size.y);
             bool inside = viewport.x > 0f && viewport.x < 1f && viewport.y > 0f && viewport.y < 1f;
             bool visible = !inside && badges.Length > 0;
             arrow.root.gameObject.SetActive(visible);
             if (!visible)
                 return;
-            Vector2 center = new(ScreenWidth * 0.5f, ScreenHeight * 0.5f);
+            Vector2 center = size * 0.5f;
             Vector2 direction = target - center;
             if (direction.sqrMagnitude < 0.01f)
                 direction = Vector2.up;
             // La insignia va en el borde, en la línea del centro de la pantalla al objetivo.
-            float halfX = ScreenWidth * 0.5f - Margin, halfY = ScreenHeight * 0.5f - Margin;
+            float halfX = center.x - Margin, halfY = center.y - Margin;
             float scale = Mathf.Min(Mathf.Abs(direction.x) > 0.001f ? halfX / Mathf.Abs(direction.x) : float.MaxValue,
                 Mathf.Abs(direction.y) > 0.001f ? halfY / Mathf.Abs(direction.y) : float.MaxValue);
             arrow.root.anchoredPosition = center + direction * scale;

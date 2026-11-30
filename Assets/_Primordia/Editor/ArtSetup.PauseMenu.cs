@@ -28,7 +28,7 @@ namespace Primordia.Editor
         {
             var art = BuildPauseMenuArt();
             SetUpPausePanel(art);
-            AddBestiaryToMainMenu();
+            RemoveBestiaryFromMainMenu();
             ApplyPixelFont(UISetup.GameUIPath);
             ApplyPixelFont(UISetup.MainMenuUIPath);
             // La ventana de la sala de cambio copia la lente, la cinta y los botones de la pausa.
@@ -302,35 +302,25 @@ namespace Primordia.Editor
 
         // ---------- Menú principal ----------
 
-        static void AddBestiaryToMainMenu()
+        /// <summary>
+        /// Desde el lobby (2026-11-30) el bestiario ya no está en el menú principal: se abre en la pausa o en los fósiles del
+        /// lobby, a partir del piso 4. Quita el botón si lo tiene y vuelve a colocar los demás.
+        /// </summary>
+        [MenuItem("Primordia/UI/Quitar bestiario del menú principal")]
+        internal static void RemoveBestiaryFromMainMenu()
         {
             EditPrefab(UISetup.MainMenuUIPath, root =>
             {
                 var panel = root.transform.Find("MainPanel");
-                var buttons = panel != null
-                    ? panel.GetComponentsInChildren<Button>(true).Where(b => b.transform.parent == panel).ToList()
-                    : new List<Button>();
-                var play = buttons.FirstOrDefault(b => b.TryGetComponent<GameFlowButton>(out var flow) && flow.Action == FlowAction.Play);
-                if (play == null)
-                {
-                    Debug.LogWarning("ArtSetup: el menú principal no tiene el botón Jugar; no se añade el bestiario.");
+                if (panel == null)
                     return;
-                }
+                var bestiary = panel.Find("Bestiary");
+                if (bestiary != null)
+                    Object.DestroyImmediate(bestiary.gameObject);
+                if (root.TryGetComponent<MainMenuBestiary>(out var opener))
+                    Object.DestroyImmediate(opener);
 
-                var bestiary = buttons.FirstOrDefault(b => b.name == "Bestiary");
-                if (bestiary == null)
-                {
-                    var clone = Object.Instantiate(play.gameObject, panel);
-                    clone.name = "Bestiary";
-                    Object.DestroyImmediate(clone.GetComponent<GameFlowButton>());
-                    bestiary = clone.GetComponent<Button>();
-                    foreach (var text in clone.GetComponentsInChildren<Text>(true))
-                        text.text = "Bestiario";
-                }
-                buttons.Remove(bestiary);
-                // Entre Jugar y Salir.
-                buttons.Insert(buttons.IndexOf(play) + 1, bestiary);
-                bestiary.transform.SetSiblingIndex(play.transform.GetSiblingIndex() + 1);
+                var buttons = panel.GetComponentsInChildren<Button>(true).Where(b => b.transform.parent == panel).ToList();
                 for (int i = 0; i < buttons.Count; i++)
                     PlaceTop((RectTransform)buttons[i].transform, new Vector2(0f, -156f - 22f * i), MenuButtonSize);
 
@@ -344,8 +334,6 @@ namespace Primordia.Editor
                         list.GetArrayElementAtIndex(i).objectReferenceValue = buttons[i];
                     serialized.ApplyModifiedPropertiesWithoutUndo();
                 }
-
-                GetOrAdd<MainMenuBestiary>(root).Configure(bestiary, panel.gameObject);
             });
         }
 

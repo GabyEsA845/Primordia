@@ -152,6 +152,13 @@ namespace Primordia.Core
                 SetState(GameState.Playing);
         }
 
+        /// <summary>«Jugar» del menú inicial: al lobby, desde donde empieza la partida.</summary>
+        public void GoToLobby()
+        {
+            ResetRun();
+            LoadScene(SceneNames.Lobby, GameState.Playing);
+        }
+
         public void StartGame()
         {
             ResetRun();

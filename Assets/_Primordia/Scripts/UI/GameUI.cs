@@ -33,6 +33,8 @@ namespace Primordia.UI
             manager.StateChanged += OnStateChanged;
             if (!TryGetComponent<BestiaryTracker>(out _))
                 gameObject.AddComponent<BestiaryTracker>();
+            if (!TryGetComponent<MetaProgressTracker>(out _))
+                gameObject.AddComponent<MetaProgressTracker>();
             Show(manager.State);
         }
 

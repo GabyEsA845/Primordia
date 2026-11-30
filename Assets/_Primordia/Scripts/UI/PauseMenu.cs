@@ -110,17 +110,23 @@ namespace Primordia.UI
 
         void DrawRoot()
         {
-            const float y = 72f;
-            Panel(176f, y, 128f, 136f);
-            TitleBanner("PAUSA", y);
-            (string label, System.Action action)[] entries =
+            // El bestiario no sale hasta llegar por primera vez al piso 4.
+            var list = new System.Collections.Generic.List<(string label, System.Action action)>
             {
                 ("REANUDAR", () => { if (manager != null) manager.Resume(); }),
                 ("CONFIGURACIÓN", () => Open(Submenu.Settings)),
                 ("PERSONAJE", () => Open(Submenu.Character)),
-                ("BESTIARIO", () => Open(Submenu.Bestiary)),
-                ("SALIR", () => Open(Submenu.Exit)),
             };
+            if (MetaProgress.BestiaryUnlocked)
+                list.Add(("BESTIARIO", () => Open(Submenu.Bestiary)));
+            list.Add(("SALIR", () => Open(Submenu.Exit)));
+            var entries = list.ToArray();
+
+            float height = 26f + entries.Length * 22f;
+            float y = 72f + (136f - height) / 2f;
+            Panel(176f, y, 128f, height);
+            TitleBanner("PAUSA", y);
+            rootIndex = Mathf.Clamp(rootIndex, 0, entries.Length - 1);
             int focus = rootIndex;
             for (int i = 0; i < entries.Length; i++)
             {

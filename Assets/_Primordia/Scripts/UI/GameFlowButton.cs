@@ -45,7 +45,7 @@ namespace Primordia.UI
             switch (action)
             {
                 case FlowAction.Play:
-                    manager.StartGame();
+                    manager.GoToLobby();
                     break;
                 case FlowAction.Resume:
                     manager.Resume();
